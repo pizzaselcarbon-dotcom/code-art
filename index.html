@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CODE ART | Generador de videos</title>
+<style>
+:root{--bg:#080912;--panel:#111326;--line:#282b4b;--purple:#8b5cf6;--blue:#38bdf8;--text:#f4f4ff;--muted:#a5a8c5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#24164b 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
+header{padding:22px 7%;border-bottom:1px solid #242541;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:var(--blue)}.tag{color:var(--muted);font-size:13px}
+main{max-width:950px;margin:55px auto;padding:0 22px}.eyebrow{color:var(--blue);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:14px 0}.gradient{background:linear-gradient(90deg,#b69aff,#48c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro{color:var(--muted);font-size:16px;line-height:1.6;max-width:650px}
+.card{margin-top:32px;background:linear-gradient(145deg,#15172e,#0e1020);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 70px #0007}
+label{display:block;font-size:14px;font-weight:700;margin:0 0 10px}
+textarea,select{width:100%;background:#090b18;color:var(--text);border:1px solid #343858;border-radius:12px;padding:15px;font:inherit;outline:none}
+textarea{min-height:115px;resize:vertical}textarea:focus,select:focus{border-color:var(--purple)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+button{margin-top:24px;width:100%;border:0;border-radius:12px;padding:16px;background:linear-gradient(90deg,var(--purple),#4669ee,var(--blue));color:white;font-size:16px;font-weight:800;cursor:pointer}
+button:hover{filter:brightness(1.12)}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:15px}
+#result{display:none;margin-top:22px;padding:18px;border:1px solid #3c3d70;border-radius:12px;background:#0b1020;color:#dfe8ff;line-height:1.6}
+.badge{display:inline-block;border:1px solid #3d4772;border-radius:30px;padding:5px 10px;color:#9fdcff;font-size:11px;margin-bottom:10px}
+footer{text-align:center;color:#777b9c;padding:35px 15px;font-size:12px}
+@media(max-width:600px){header{padding:18px 20px}.tag{display:none}.grid{grid-template-columns:1fr}main{margin:38px auto}.card{padding:19px}}
+</style>
+</head>
+<body>
+<header><div class="logo">CODE <span>ART</span></div><div class="tag">CREATIVIDAD EDUCATIVA CON IA</div></header>
+<main>
+<div class="eyebrow">Tu idea se convierte en historia</div>
+<h1>Crea videos <span class="gradient">educativos</span><br>desde una sola instrucción.</h1>
+<p class="intro">Escribe el tema y prepara la estructura de un video documental ilustrado. Este prototipo organiza tu solicitud; todavía no genera ni exporta el video final.</p>
+<section class="card">
+<div class="badge">GENERADOR DE PROYECTOS · PROTOTIPO</div>
+<label for="idea">¿Sobre qué quieres crear tu video?</label>
+<textarea id="idea" placeholder="Ejemplo: Explícame cómo nace y crece la yuca, desde la siembra hasta la cosecha."></textarea>
+<div class="grid">
+<div><label for="duration">Duración</label><select id="duration"><option>1 minuto</option><option>30 segundos</option><option>2 minutos</option><option>3 minutos</option></select></div>
+<div><label for="style">Estilo visual</label><select id="style"><option>Ilustraciones tipo documental</option><option>Documental realista</option><option>Animación educativa</option></select></div>
+</div>
+<button onclick="prepare()">PREPARAR MI VIDEO</button>
+<div id="result" aria-live="polite"></div>
+<p class="note">Nota: para generar narración, imágenes animadas y un archivo MP4 real habrá que conectar servicios de IA y un motor de edición de video. No se envía tu texto a ningún servidor en este prototipo.</p>
+</section>
+</main>
+<footer>CODE ART · Prototipo web inicial</footer>
+<script>
+function prepare(){
+ const idea=document.getElementById('idea').value.trim();
+ const out=document.getElementById('result');
+ if(!idea){out.style.display='block';out.textContent='Escribe primero el tema de tu video.';return;}
+ const duration=document.getElementById('duration').value;
+ const style=document.getElementById('style').value;
+ out.style.display='block';
+ out.innerHTML='<strong>Solicitud preparada</strong><br><br><b>Tema:</b> '+escapeHtml(idea)+'<br><b>Duración:</b> '+duration+'<br><b>Estilo:</b> '+escapeHtml(style)+'<br><br>El siguiente paso será conectar la IA para crear el guion, las escenas, la voz y el video MP4.';
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+</script>
+</body></html>
