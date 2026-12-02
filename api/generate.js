@@ -1,77 +1,15 @@
-
-export default async function handler(req, res) {
-  if (req.method !== "POST") {
-    return res.status(405).json({
-      error: "Método no permitido."
-    });
-  }
-
-  const apiKey = process.env.OPENAI_API_KEY;
-
-  if (!apiKey) {
-    return res.status(500).json({
-      error: "Falta configurar OPENAI_API_KEY en Vercel."
-    });
-  }
-
-  const { idea, duration, style } = req.body || {};
-
-  if (!idea || typeof idea !== "string") {
-    return res.status(400).json({
-      error: "Escribe el tema del video."
-    });
-  }
-
-  try {
-    const response = await fetch(
-      "https://api.openai.com/v1/responses",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey}`
-        },
-        body: JSON.stringify({
-          model: "gpt-6-luna",
-          instructions: "Eres un guionista profesional de documentales educativos en español latinoamericano. Crea guiones claros, interesantes y correctos. Divide el video en escenas con duración, narración y descripción visual. Usa ilustraciones documentales sin personajes con rostros.",
-          input: `Crea un video educativo sobre: ${idea}
-
-Duración: ${duration || "1 minuto"}
-Estilo: ${style || "Documental ilustrado"}
-
-Organiza el resultado por escenas.
-Incluye:
-1. Tiempo de cada escena.
-2. Narración completa.
-3. Descripción de la ilustración.
-4. Transiciones sugeridas.
-5. Cierre educativo.`
-        })
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      return res.status(response.status).json({
-        error: data.error?.message || "Error de OpenAI."
-      });
-    }
-
-    const script = (data.output || [])
-      .filter(item => item.type === "message")
-      .flatMap(item => item.content || [])
-      .filter(item => item.type === "output_text")
-      .map(item => item.text)
-      .join("\n");
-
-    return res.status(200).json({
-      script: script || "No se recibió un guion."
-    });
-
-  } catch (error) {
-    return res.status(500).json({
-      error: "Error al conectar con OpenAI."
-    });
-  }
-}
+module.exports = async (req,res)=>{
+ if(req.method!=='POST') return res.status(405).end();
+ const key=process.env.OPENAI_API_KEY;if(!key)return res.status(500).json({error:'Falta OPENAI_API_KEY'});
+ const {action,topic,seconds,scene}=req.body||{};
+ async function call(path,body){const r=await fetch('https://api.openai.com/v1/'+path,{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw Error((await r.json()).error?.message||'Error API');return r;}
+ try{
+ if(action==='script'){
+ const n=seconds===30?3:seconds===90?9:6;
+ const r=await call('responses',{model:process.env.OPENAI_MODEL||'gpt-6-luna',input:`Crea un guion educativo en español sobre ${String(topic).slice(0,500)}. Devuelve únicamente JSON con clave scenes, exactamente ${n} objetos con narration (20-24 palabras) e image (descripción visual detallada, estilo documental ilustrado, sin caras ni texto).`,text:{format:{type:'json_object'}}});const j=await r.json();const t=j.output.flatMap(x=>x.content||[]).find(x=>x.type==='output_text');const data=JSON.parse(t.text);if(!Array.isArray(data.scenes)||data.scenes.length!==n)throw Error('Guion inválido');return res.json(data);
+ }
+ if(action==='image') {const r=await call('images/generations',{model:process.env.OPENAI_IMAGE_MODEL||'gpt-image-2.5-flare',prompt:String(scene).slice(0,1500)+'; ilustración educativa documental, horizontal, sin letras, sin rostros',size:'1536x1024',quality:'low',output_format:'jpeg'});const j=await r.json();return res.json({image:j.data[0].b64_json});}
+ if(action==='audio'){const r=await call('audio/speech',{model:process.env.OPENAI_TTS_MODEL||'gpt-4o-mini-tts',voice:'onyx',input:String(scene).slice(0,600),response_format:'mp3'});res.setHeader('Content-Type','audio/mpeg');return res.send(Buffer.from(await r.arrayBuffer()));}
+ return res.status(400).json({error:'Acción inválida'});
+ }catch(e){return res.status(502).json({error:e.message});}
+};
