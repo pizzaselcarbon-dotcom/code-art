@@ -1,4 +1,3 @@
-
 module.exports = async (req,res)=>{
  if(req.method!=='POST') return res.status(405).end();
  const key=process.env.OPENAI_API_KEY;if(!key)return res.status(500).json({error:'Falta OPENAI_API_KEY'});
