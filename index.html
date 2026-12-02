@@ -1,51 +1,11 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CODE ART | Generador de videos</title>
-<style>
-:root{--bg:#080912;--panel:#111326;--line:#282b4b;--purple:#8b5cf6;--blue:#38bdf8;--text:#f4f4ff;--muted:#a5a8c5}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#24164b 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,Arial,sans-serif;min-height:100vh}
-header{padding:22px 7%;border-bottom:1px solid #242541;display:flex;align-items:center;justify-content:space-between}.logo{font-size:22px;font-weight:900;letter-spacing:2px}.logo span{color:var(--blue)}.tag{color:var(--muted);font-size:13px}
-main{max-width:950px;margin:55px auto;padding:0 22px}.eyebrow{color:var(--blue);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700}
-h1{font-size:clamp(32px,6vw,54px);line-height:1.08;margin:14px 0}.gradient{background:linear-gradient(90deg,#b69aff,#48c9ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.intro{color:var(--muted);font-size:16px;line-height:1.6;max-width:650px}.card{margin-top:32px;background:linear-gradient(145deg,#15172e,#0e1020);border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:0 20px 70px #0007}
-label{display:block;font-size:14px;font-weight:700;margin:0 0 10px}textarea,select{width:100%;background:#090b18;color:var(--text);border:1px solid #343858;border-radius:12px;padding:15px;font:inherit;outline:none}
-textarea{min-height:115px;resize:vertical}textarea:focus,select:focus{border-color:var(--purple)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
-button{margin-top:24px;width:100%;border:0;border-radius:12px;padding:16px;background:linear-gradient(90deg,var(--purple),#4669ee,var(--blue));color:white;font-size:16px;font-weight:800;cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}.note{font-size:12px;color:var(--muted);line-height:1.5;margin-top:15px}
-#result{display:none;margin-top:22px;padding:20px;border:1px solid #3c3d70;border-radius:12px;background:#0b1020;color:#dfe8ff;line-height:1.65;white-space:pre-wrap}
-.badge{display:inline-block;border:1px solid #3d4772;border-radius:30px;padding:5px 10px;color:#9fdcff;font-size:11px;margin-bottom:10px}footer{text-align:center;color:#777b9c;padding:35px 15px;font-size:12px}
-@media(max-width:600px){header{padding:18px 20px}.tag{display:none}.grid{grid-template-columns:1fr}main{margin:38px auto}.card{padding:19px}}
-</style></head>
-<body>
-<header><div class="logo">CODE <span>ART</span></div><div class="tag">CREATIVIDAD EDUCATIVA CON IA</div></header>
-<main><div class="eyebrow">Tu idea se convierte en historia</div>
-<h1>Crea videos <span class="gradient">educativos</span><br>desde una sola instrucción.</h1>
-<p class="intro">Describe el tema y la inteligencia artificial preparará un guion documental dividido en escenas.</p>
-<section class="card"><div class="badge">GENERADOR DE GUIONES CON IA</div>
-<label for="idea">¿Sobre qué quieres crear tu video?</label>
-<textarea id="idea" placeholder="Ejemplo: Explícame cómo nace y crece la yuca, desde la siembra hasta la cosecha."></textarea>
-<div class="grid">
-<div><label for="duration">Duración</label><select id="duration"><option>1 minuto</option><option>30 segundos</option><option>2 minutos</option><option>3 minutos</option></select></div>
-<div><label for="style">Estilo visual</label><select id="style"><option>Ilustraciones tipo documental</option><option>Documental realista</option><option>Animación educativa</option></select></div>
-</div>
-<button id="generate" onclick="generateScript()">GENERAR GUION CON IA</button>
-<div id="result" aria-live="polite"></div>
-<p class="note">Esta versión genera el guion con OpenAI. La creación de imágenes, narración y montaje MP4 se incorporará en etapas posteriores. Tu clave API permanece en el servidor de Vercel.</p>
-</section></main><footer>CODE ART · Generador educativo</footer>
-<script>
-async function generateScript(){
- const idea=document.getElementById('idea').value.trim(), duration=document.getElementById('duration').value, style=document.getElementById('style').value;
- const btn=document.getElementById('generate'), out=document.getElementById('result');
- if(!idea){out.style.display='block';out.textContent='Escribe primero el tema de tu video.';return;}
- btn.disabled=true;btn.textContent='GENERANDO...';out.style.display='block';out.textContent='Conectando con OpenAI y preparando el guion...';
- try{
-  const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idea,duration,style})});
-  const data=await r.json();
-  if(!r.ok) throw new Error(data.error||'No se pudo generar el guion.');
-  out.textContent=data.script;
- }catch(e){out.textContent='No se pudo completar la solicitud: '+e.message+'\n\nRevisa que el despliegue de Vercel esté actualizado y que OPENAI_API_KEY esté configurada.';}
- finally{btn.disabled=false;btn.textContent='GENERAR GUION CON IA';}
-}
-</script></body></html>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CODE ART</title><style>*{box-sizing:border-box}body{background:#090b16;color:#eee;font:16px system-ui;margin:0}main{max-width:880px;margin:40px auto;padding:22px}h1{font-size:42px;letter-spacing:5px;color:#b99bff}textarea,select,button{font:inherit;border:1px solid #49416c;border-radius:12px;padding:15px;color:white;background:#17182b}textarea{width:100%;min-height:120px}button{background:linear-gradient(110deg,#7439db,#245bdc);cursor:pointer}button:disabled{opacity:.5}canvas,video{width:100%;border-radius:15px;background:#000}progress{width:100%;accent-color:#975fff}a{color:#b99bff}.panel{background:#121426;padding:22px;border-radius:20px;margin:20px 0}small{color:#b8b5cc}</style><main><h1>CODE ART</h1><p>Estudio de videos educativos con inteligencia artificial</p><div class="panel"><textarea id="topic" placeholder="Explica cómo nace la yuca"></textarea><p>Duración aproximada <select id="duration"><option value="30">30 segundos</option><option value="60" selected>1 minuto</option><option value="90">1 minuto y medio</option></select></p><button id="go">Generar video</button><p><small>Generación de imágenes y voz con API de pago. Voz generada por IA.</small></p><progress id="progress" max="100" value="0"></progress><p id="status" role="status">Listo para crear.</p></div><canvas id="canvas" width="1280" height="720"></canvas><video id="video" controls hidden></video><p><a id="download" hidden>Descargar video</a></p></main><script>
+const $=id=>document.getElementById(id), canvas=$('canvas'),ctx=canvas.getContext('2d');let oldUrl;
+async function api(action,data,binary=false){const r=await fetch('/api/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...data})});if(!r.ok)throw Error((await r.json().catch(()=>({}))).error||'Error HTTP '+r.status);return binary?r.arrayBuffer():r.json();}
+function loadImage(base64){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(Error('Imagen inválida'));i.src='data:image/jpeg;base64,'+base64;});}
+function draw(s,t){const im=s.im, k=Math.max(1280/im.width,720/im.height)*(1+0.12*t),w=im.width*k,h=im.height*k;ctx.drawImage(im,(1280-w)/2,(720-h)/2,w,h);const words=s.narration.split(/\s+/), chunks=[];for(let i=0;i<words.length;i+=7)chunks.push(words.slice(i,i+7).join(' '));const line=chunks[Math.min(chunks.length-1,Math.floor(t*chunks.length))];ctx.fillStyle='#000b';ctx.fillRect(0,620,1280,100);ctx.fillStyle='white';ctx.font='bold 35px system-ui';ctx.textAlign='center';ctx.fillText(line,640,680,1200);}
+$('go').onclick=async()=>{const topic=$('topic').value.trim();if(!topic)return;const seconds=Number($('duration').value);$('go').disabled=true;$('download').hidden=true;$('video').hidden=true;let ac,stream,rec;try{const types=['video/mp4;codecs=avc1.42001f,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm'];const mime=types.find(t=>window.MediaRecorder?.isTypeSupported(t));if(!mime||!canvas.captureStream)throw Error('Usa Chrome o Edge actualizado.');ac=new AudioContext();await ac.resume();$('status').textContent='Creando guion…';const {scenes}=await api('script',{topic,seconds});for(let i=0;i<scenes.length;i++){const s=scenes[i];$('status').textContent=`Creando ilustración y voz ${i+1}/${scenes.length}…`;const result=await api('image',{scene:s.image});s.im=await loadImage(result.image);s.audio=await ac.decodeAudioData(await api('audio',{scene:s.narration},true));$('progress').value=70*(i+1)/scenes.length;}
+await ac.resume();const dest=ac.createMediaStreamDestination();stream=canvas.captureStream(30);dest.stream.getAudioTracks().forEach(t=>stream.addTrack(t));const total=scenes.reduce((a,s)=>a+s.audio.duration,0);draw(scenes[0],0);rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:2500000});const chunks=[];rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};const finished=new Promise((ok,no)=>{rec.onstop=()=>ok(new Blob(chunks,{type:mime}));rec.onerror=no});rec.start(1000);let start=ac.currentTime+.3,offset=0;for(const s of scenes){const src=ac.createBufferSource();src.buffer=s.audio;src.connect(dest);src.start(start+offset);offset+=s.audio.duration;}
+// Música ambiental original sintetizada, a bajo volumen.
+for(let i=0;i<Math.ceil(total/4);i++){for(const f of [[130.81,164.81,196],[110,130.81,164.81]][i%2]){const o=ac.createOscillator(),g=ac.createGain(),at=start+i*4,end=Math.min(at+3.9,start+total);o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(.008,Math.min(at+.3,end));g.gain.linearRampToValueAtTime(0,end);o.connect(g);g.connect(dest);o.start(at);o.stop(end);}}
+$('status').textContent='Renderizando video. Mantén esta pestaña abierta…';await new Promise(ok=>{function frame(){let elapsed=Math.max(0,ac.currentTime-start),t=elapsed;let s=scenes[0];for(const item of scenes){s=item;if(t<item.audio.duration)break;t-=item.audio.duration;}draw(s,Math.min(1,t/s.audio.duration));$('progress').value=70+30*Math.min(1,elapsed/total);if(elapsed>=total)return ok();requestAnimationFrame(frame);}frame();});rec.stop();const blob=await finished;if(oldUrl)URL.revokeObjectURL(oldUrl);oldUrl=URL.createObjectURL(blob);$('video').src=oldUrl;$('video').hidden=false;const a=$('download');a.href=oldUrl;a.download='code-art.'+(mime.includes('mp4')?'mp4':'webm');a.hidden=false;a.textContent='Descargar '+(mime.includes('mp4')?'MP4':'WebM');$('status').textContent='Video terminado.';}catch(e){$('status').textContent=e.message;}finally{if(rec?.state==='recording')rec.stop();stream?.getTracks().forEach(t=>t.stop());if(ac)await ac.close();$('go').disabled=false;}};
+</script></html>
